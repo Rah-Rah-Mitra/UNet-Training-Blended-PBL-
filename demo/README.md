@@ -4,7 +4,7 @@ Upload an image and get it back ×2, ×4 or ×8 larger from the PBL UNetSR model
 
 | piece | where it runs |
 |---|---|
-| [`site/index.html`](site/index.html): the page, one static file; [`site/samples/`](site/samples/): six low-res Set14/BSD300 test images to try | Vercel project `unetsr-upscaler` (<https://unetsr-upscaler.vercel.app>), deployed from `demo/site` with `vercel deploy --prod` |
+| [`site/index.html`](site/index.html): the page, one static file; [`site/samples/`](site/samples/): six low-res Set14/BSD300 test images to try; [`site/og-image.jpg`](site/og-image.jpg): the link preview | Vercel project `unetsr-upscaler` (<https://unetsr-upscaler.vercel.app>), deployed from `demo/site` with `vercel deploy --prod` |
 | [`server.py`](server.py): Flask, `GET /health` and `POST /upscale` | your machine, or a Colab GPU behind ngrok |
 | [`colab.ipynb`](colab.ipynb): starts `server.py` on Colab and opens the tunnel | [Open in Colab](https://colab.research.google.com/github/Rah-Rah-Mitra/UNet-Training-Blended-PBL-/blob/master/demo/colab.ipynb) |
 
@@ -37,3 +37,14 @@ that token. It then prints `https://unetsr-upscaler.vercel.app/?api=<that URL>`,
 The page accepts `?api=` only for an `https://` origin.
 
 Limits: the longest side of the input may be at most 4096 / scale px. Requests run one at a time.
+
+## Link preview
+
+The page has Open Graph and Twitter card tags, so LinkedIn, Slack, WhatsApp, X and others show a title, a description and
+[`site/og-image.jpg`](site/og-image.jpg) (1200×627) when the link is shared. The picture is a real ×8 result:
+[`og_image.py`](og_image.py) runs the monarch sample through `weights/unetsr_x8.pt` and draws it next to the input.
+Re-run it after changing the model or the wording, then deploy. The tags use absolute `https://unetsr-upscaler.vercel.app`
+URLs, so change them too if the site moves.
+
+LinkedIn caches previews for about a week. To refresh it, enter the URL in the
+[Post Inspector](https://www.linkedin.com/post-inspector/), then remove and re-add the link where it was shared.
